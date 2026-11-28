@@ -69,7 +69,7 @@ export function DashboardView({ summary, nova }: { summary: DashboardSummary; no
         <div className="ag-hero-status">
           <div className="ag-micro">NOVA Core AI v0</div>
           <strong>{nova.connected ? 'connected' : 'fallback'}</strong>
-          <span>main branch integration</span>
+          <span>{nova.catalogueCount === null ? "Live catalogue unavailable" : `${nova.catalogueCount} Core datasets · ${nova.catalogueStatus}`}</span>
         </div>
       </section>
 
@@ -131,7 +131,7 @@ export function DashboardView({ summary, nova }: { summary: DashboardSummary; no
         <Panel title="NOVA Core recommendation" subtitle={`AI v0 / ${nova.connected ? 'connected' : 'fallback'}`}>
           <h3>{nova.recommendation.title}</h3>
           <p>{nova.recommendation.explanation}</p>
-          <div className="ag-chip-row"><span>Confidence {Math.round((nova.recommendation.confidence ?? 0) * 100)}%</span><span>Operator approval required</span></div>
+          <div className="ag-chip-row"><span>{nova.recommendation.confidence === null ? "Confidence not calculated" : `Confidence ${Math.round(nova.recommendation.confidence * 100)}%`}</span><span>Operator approval required</span></div>
         </Panel>
       </section>
 
