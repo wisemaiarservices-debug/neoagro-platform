@@ -63,7 +63,7 @@ export function DashboardView({ summary, nova }: { summary: DashboardSummary; no
         <div>
           <div className="ag-micro">SolarHub Demo Scenario</div>
           <h2>{summary.scenario}</h2>
-          <p>{summary.site.name} is monitored across solar, crop health, water systems, yield risk, digital twin state, and operator-approved NOVA Core AI recommendations.</p>
+          <p>{summary.site.name} is a demonstration scenario covering solar, crop health, water systems and yield-risk workflows. No field sensors are currently verified as connected.</p>
           <div className="ag-chip-row">{summary.workflow.map((step) => <span key={step}>{step}</span>)}</div>
         </div>
         <div className="ag-hero-status">
@@ -96,7 +96,7 @@ export function DashboardView({ summary, nova }: { summary: DashboardSummary; no
       </section>
 
       <section className="ag-grid chart-row">
-        <Panel wide title="Solar production / today" subtitle="Live kW output vs forecast">
+        <Panel wide title="Solar production / today" subtitle="Illustrative sample output vs forecast">
           <ChartBox>
             <AreaChart data={solarProductionToday}>
               <CartesianGrid stroke="var(--ag-border)" vertical={false} />
@@ -180,7 +180,7 @@ export function ForecastingView() {
 export function RecommendationsView({ nova }: { nova: NovaCoreInsight }) {
   return (
     <NeoAgroShell>
-      <PageHeader title="AI Recommendations" subtitle="Continuous optimization across energy, crop, and water systems" actions={<button className="ag-button"><Sparkles size={14} /> Run analysis</button>} />
+      <PageHeader title="AI Recommendations" subtitle="Illustrative scenario cards; live NOVA Core recommendations await verified site observations." actions={<button className="ag-button"><Sparkles size={14} /> Run analysis</button>} />
       <section className="ag-grid four">{predictions.map((item) => <MetricCard key={item.label} label={item.label} value={item.value} delta={item.delta} positive={item.positive} icon={TrendingUp} />)}</section>
       <section className="ag-grid two">
         {[...aiRecommendations, {
@@ -233,7 +233,7 @@ export function SustainabilityView() {
 export function DigitalTwinView() {
   return (
     <NeoAgroShell>
-      <PageHeader title="Digital Twin" subtitle="Spatial view of panels, sensors, irrigation, weather, and field zones" actions={<span className="ag-live">Live / 248 sensors</span>} />
+      <PageHeader title="Digital Twin" subtitle="Spatial view of panels, sensors, irrigation, weather, and field zones" actions={<span className="ag-live">Demo / 248 sample sensors</span>} />
       <section className="ag-grid twin-layout">
         <div className="ag-panel ag-twin-map">
           <svg className="ag-map-grid" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(180,220,198,.14)" /></pattern></defs><rect width="100%" height="100%" fill="url(#grid)" /></svg>
