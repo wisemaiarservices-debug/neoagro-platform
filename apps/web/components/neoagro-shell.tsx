@@ -40,8 +40,8 @@ export function NeoAgroShell({ children }: { children: ReactNode }) {
         </nav>
         <div className="ag-status-card">
           <div className="ag-micro"><Activity size={14} /> System status</div>
-          <strong>Operator-approved mode</strong>
-          <span>14 sites / 248 sensors online</span>
+          <strong>Demo workspace</strong>
+          <span>Verified sensor telemetry not connected</span>
         </div>
       </aside>
       <div className="ag-main">
@@ -56,7 +56,14 @@ export function NeoAgroShell({ children }: { children: ReactNode }) {
             <div className="ag-avatar">NA</div>
           </div>
         </header>
-        <main className="ag-content">{children}</main>
+        <main className="ag-content">
+          <section className="ag-panel" style={{ padding: 12, borderColor: "var(--ag-border)" }}>
+            <div className="ag-micro">DATA PROVENANCE</div>
+            <strong>Demo scenario · not live field telemetry</strong>
+            <p>Only NOVA Core health is currently verified live. Site readings, sensor counts, forecasts, recommendations, maps and impact figures in this workspace are illustrative sample data until verified observations are ingested.</p>
+          </section>
+          {children}
+        </main>
       </div>
     </div>
   );
