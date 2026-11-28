@@ -185,15 +185,15 @@ export function RecommendationsView({ nova }: { nova: NovaCoreInsight }) {
       <section className="ag-grid two">
         {[...aiRecommendations, {
           id: 'nova-core-live',
-          priority: nova.recommendation.priority === 'high' ? 'high' as const : 'medium' as const,
+          priority: 'medium' as const,
           category: 'NOVA Core',
           title: nova.recommendation.title,
           impact: nova.recommendation.explanation,
-          confidence: nova.recommendation.confidence ?? 0.8,
-          eta: nova.connected ? 'Live API response' : 'Deterministic fallback',
+          confidence: nova.recommendation.confidence ?? 0,
+          eta: nova.connected ? 'Core connected · awaiting verified observations' : 'Core unavailable',
         }].map((item) => (
           <article key={item.id} className="ag-panel recommendation">
-            <div className="ag-rec-head"><span className={`priority ${item.priority}`}>{item.priority}</span><span>{item.category}</span><b>{Math.round(item.confidence * 100)}%</b></div>
+            <div className="ag-rec-head"><span className={`priority ${item.priority}`}>{item.priority}</span><span>{item.category}</span><b>{item.id === 'nova-core-live' && nova.recommendation.confidence === null ? '—' : `${Math.round(item.confidence * 100)}%`}</b></div>
             <h3>{item.title}</h3>
             <p>{item.impact}</p>
             <div className="ag-rec-actions"><span>{item.eta}</span><button>Approve after review</button></div>
