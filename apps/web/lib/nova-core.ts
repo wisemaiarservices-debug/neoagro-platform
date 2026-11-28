@@ -24,7 +24,7 @@ export async function getNovaCoreInsight(): Promise<NovaCoreInsight> {
   const baseUrl = (
     process.env.NOVA_CORE_API_URL ||
     process.env.NEXT_PUBLIC_NOVA_CORE_API_URL ||
-    "https://neohaven.workers.dev"
+    "https://nova-core-api.neohaven.workers.dev"
   );
   const normalizedBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
 
