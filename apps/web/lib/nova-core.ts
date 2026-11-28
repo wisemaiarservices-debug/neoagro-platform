@@ -25,12 +25,13 @@ export async function getNovaCoreInsight(): Promise<NovaCoreInsight> {
     process.env.NOVA_CORE_API_URL ||
     process.env.NEXT_PUBLIC_NOVA_CORE_API_URL ||
     "https://neohaven.workers.dev"
-  ).replace(/\\/+$/, "");
+  );
+  const normalizedBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
 
   try {
     const [healthResponse, catalogueResponse] = await Promise.all([
-      fetch(`${baseUrl}/health`, { cache: "no-store" }),
-      fetch(`${baseUrl}/api/v1/data/catalogue`, { cache: "no-store" }),
+      fetch(`${normalizedBaseUrl}/health`, { cache: "no-store" }),
+      fetch(`${normalizedBaseUrl}/api/v1/data/catalogue`, { cache: "no-store" }),
     ]);
 
     if (!healthResponse.ok) return unavailableInsight;
